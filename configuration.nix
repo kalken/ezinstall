@@ -99,6 +99,14 @@ in
   # autostart entries.
   services.spice-vdagentd.enable = true;
 
+  # NetworkManager for Wi-Fi (nmtui, the "Wi-Fi" button) instead of the
+  # installer profile's bare wpa_supplicant; NixOS refuses both at once.
+  # The group lets "nixos" (eznix's terminal panel, outside any login
+  # session) change connections without polkit asking.
+  networking.networkmanager.enable = true;
+  networking.wireless.enable = lib.mkForce false;
+  users.users.nixos.extraGroups = [ "networkmanager" ];
+
   # Launch a browser straight at the eznix UI on login.
   services.xserver.displayManager.sessionCommands = ''
     ${pkgs.spice-vdagent}/bin/spice-vdagent &
@@ -236,6 +244,13 @@ in
         mode = "install";
         static = true;
         command = "lsblk -o NAME,SIZE,MODEL,TYPE,LABEL,MOUNTPOINT";
+        menu = "Ezmenu";
+      }
+      {
+        label = "Wi-Fi";
+        mode = "install";
+        static = true;
+        command = "nmtui";
         menu = "Ezmenu";
       }
       {
