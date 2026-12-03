@@ -148,9 +148,21 @@ was built and replaced the same day: the user wanted the standard way.
   (`fonts.enableDefaultPackages`, about 64 MiB, mostly CJK).
   `linux-firmware` (805 MiB, already compressed) stays, since the installer
   has to work on real hardware. The ISO is about 54 MiB larger than its
-  squashfs. Measured but not applied: xz saves another 60 MiB; turning off
-  `system.tools.nixos-rebuild` saves nothing (python stays). Check the size
-  of `result/iso/*.iso` after anything that adds packages.
+  squashfs. Since 2026-12-03 also no nixpkgs source copy (channel, flake
+  registry and NIX_PATH pins: 210 MiB uncompressed; only flakes are
+  supported), no NetworkManager/ModemManager (iwd instead) and `gitMinimal`.
+  Measured but not applied: xz saves another 60 MiB; turning off
+  `system.tools.nixos-rebuild` saves nothing (python stays).
+  **Never build an ISO to find out its size** (the user: an ISO over the limit
+  is useless): first diff the system against the last ISO that fit, with
+  `nix store diff-closures OLD NEW` on the `nixos-system-*` paths (the old one
+  from the ISO via `nix-store -qd` and `nix-store -qR`; the new one is
+  `config.system.build.toplevel`, quick to build), and build the ISO only when
+  that is clearly under. Compressed, the ISO changes by roughly half the
+  uncompressed difference. GUI tools are Python + GTK3 (`gtkApp` in
+  `pkgs/packages.nix`), since both are in the ISO already; zenity, yad,
+  iwgtk and the WebKit browsers bring GTK4/GStreamer or WebKitGTK, 80 MiB and
+  more.
 - `system.stateVersion` in `iso.nix` is the live ISO's own state version, not
   the target system's — don't confuse it with whatever `stateVersion` the
   installed config specifies.

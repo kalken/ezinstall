@@ -34,6 +34,22 @@
   # scripts show missing glyphs in the ISO's browser.
   fonts.enableDefaultPackages = lib.mkForce false;
 
+  # No copy of nixpkgs' source in the image (210 MiB uncompressed): only
+  # flakes are supported, and a flake's own lock fetches its nixpkgs. The
+  # installer profile's channel and the flake registry / NIX_PATH pins each
+  # keep a copy.
+  system.installer.channel.enable = false;
+  nixpkgs.flake.setFlakeRegistry = false;
+  nixpkgs.flake.setNixPath = false;
+
+  # The installer profile's NetworkManager and ModemManager (about 52 MiB):
+  # Wi-Fi is iwd (configuration.nix) and dhcpcd hands out the addresses.
+  networking.networkmanager.enable = lib.mkForce false;
+
+  # git without its manuals or the Perl/Python helpers (about 16 MiB of
+  # documentation alone); clone, fetch and the like all work.
+  programs.git.package = pkgs.gitMinimal;
+
   # Don't clone the live ISO's own config into /etc/nixos on boot — leave it
   # empty so whatever gets loaded through eznix (a system from its System
   # menu, a real flake, a classic configuration.nix, a git checkout, ...) has

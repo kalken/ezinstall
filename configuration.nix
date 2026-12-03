@@ -9,6 +9,8 @@ let
     ezpartition
     ezinstall
     ezvalidate
+    ezwifi
+    ezkeyboard
     ;
 in
 {
@@ -99,11 +101,12 @@ in
   # autostart entries.
   services.spice-vdagentd.enable = true;
 
-  # Wi-Fi with iwd and iwgtk (the "Wi-Fi" button), a window listing the
-  # networks found, instead of the installer profile's bare wpa_supplicant;
-  # NixOS refuses both at once. There's no panel or tray for nm-applet, and
-  # Firefox covers the screen. iwd's D-Bus policy lets the wheel group in, so
-  # "nixos" needs no extra group; dhcpcd still hands out the addresses.
+  # Wi-Fi with iwd and ezwifi (the "Wi-Fi" button, pkgs/ezwifi.sh), a window
+  # listing the networks found, instead of the installer profile's bare
+  # wpa_supplicant; NixOS refuses both at once. There's no panel or tray for
+  # nm-applet, and Firefox covers the screen. iwd's D-Bus policy lets the
+  # wheel group in, so "nixos" needs no extra group; dhcpcd still hands out
+  # the addresses.
   networking.wireless.iwd.enable = true;
   networking.wireless.enable = lib.mkForce false;
 
@@ -143,9 +146,10 @@ in
     pkgs.gparted
     pkgs.xterm
     pkgs.micro
-    pkgs.iwgtk
     ezinstall
     ezvalidate
+    ezwifi
+    ezkeyboard
     ezpartition
     ezhwconfig
     ezdialog
@@ -206,39 +210,11 @@ in
     };
     buttons = [
       {
-        label = "US";
+        label = "Keyboard layout";
         mode = "install";
         static = true;
-        command = "setxkbmap us";
-        menu = "Ezmenu/Keyboard layout";
-      }
-      {
-        label = "UK";
-        mode = "install";
-        static = true;
-        command = "setxkbmap gb";
-        menu = "Ezmenu/Keyboard layout";
-      }
-      {
-        label = "German";
-        mode = "install";
-        static = true;
-        command = "setxkbmap de";
-        menu = "Ezmenu/Keyboard layout";
-      }
-      {
-        label = "Swedish";
-        mode = "install";
-        static = true;
-        command = "setxkbmap se";
-        menu = "Ezmenu/Keyboard layout";
-      }
-      {
-        label = "French";
-        mode = "install";
-        static = true;
-        command = "setxkbmap fr";
-        menu = "Ezmenu/Keyboard layout";
+        command = "ezkeyboard >/dev/null 2>&1 & disown";
+        menu = "Ezmenu";
       }
       {
         label = "List disks";
@@ -251,7 +227,7 @@ in
         label = "Wi-Fi";
         mode = "install";
         static = true;
-        command = "iwgtk >/dev/null 2>&1 & disown";
+        command = "ezwifi >/dev/null 2>&1 & disown";
         menu = "Ezmenu";
       }
       {
@@ -276,46 +252,11 @@ in
         menu = "Ezmenu/Partition";
       }
       {
-        label = "1024x768";
+        label = "Resolution";
         mode = "install";
         static = true;
-        command = "ezresolution 1024x768";
-        menu = "Ezmenu/Resolution";
-      }
-      {
-        label = "1280x720";
-        mode = "install";
-        static = true;
-        command = "ezresolution 1280x720";
-        menu = "Ezmenu/Resolution";
-      }
-      {
-        label = "1366x768";
-        mode = "install";
-        static = true;
-        command = "ezresolution 1366x768";
-        menu = "Ezmenu/Resolution";
-      }
-      {
-        label = "1920x1080";
-        mode = "install";
-        static = true;
-        command = "ezresolution 1920x1080";
-        menu = "Ezmenu/Resolution";
-      }
-      {
-        label = "2560x1440";
-        mode = "install";
-        static = true;
-        command = "ezresolution 2560x1440";
-        menu = "Ezmenu/Resolution";
-      }
-      {
-        label = "3840x2160";
-        mode = "install";
-        static = true;
-        command = "ezresolution 3840x2160";
-        menu = "Ezmenu/Resolution";
+        command = "ezresolution >/dev/null 2>&1 & disown";
+        menu = "Ezmenu";
       }
       {
         label = "Partition disks (guided)";

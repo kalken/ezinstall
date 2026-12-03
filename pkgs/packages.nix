@@ -1,8 +1,38 @@
 # Wraps each tool's plain shell script (in this directory) as a
 # writeShellApplication derivation - keeps the actual bash in real .sh files
 # (editable/shellcheck-able on their own) while still getting
-# writeShellApplication's PATH-wrapping and shellcheck-at-build-time.
+# writeShellApplication's PATH-wrapping and shellcheck-at-build-time. The
+# graphical ones are Python files instead, run by gtkApp below.
 { pkgs }:
+let
+  # The graphical tools are Python scripts (ezNAME.py here) drawing GTK3
+  # windows through PyGObject. Python and GTK3 are in the ISO already
+  # (Firefox, GParted), so this adds about 2 MiB; zenity, yad and iwgtk each
+  # pull in GTK4/GStreamer or WebKitGTK and put the ISO over 2 GiB.
+  python = pkgs.python3.withPackages (ps: [ ps.pygobject3 ]);
+  typelibs = pkgs.lib.makeSearchPath "lib/girepository-1.0" (
+    with pkgs;
+    [
+      glib.out
+      gtk3
+      pango.out
+      gdk-pixbuf
+      atk
+      harfbuzz
+      gobject-introspection.out
+    ]
+  );
+  gtkApp =
+    name: runtimeInputs: env:
+    pkgs.writeShellApplication {
+      inherit name runtimeInputs;
+      runtimeEnv = {
+        GI_TYPELIB_PATH = typelibs;
+      }
+      // env;
+      text = ''exec ${python.interpreter} ${./. + "/${name}.py"} "$@"'';
+    };
+in
 {
   # Small reusable confirmation prompt: echoes the given message, then asks
   # Y/n (default yes) whether to continue. Exit status reflects the answer,
@@ -12,19 +42,11 @@
     text = builtins.readFile ./ezdialog.sh;
   };
 
-  # Sets the display to a given WIDTHxHEIGHT via xrandr, auto-detecting the
-  # connected output (there's normally exactly one on the machine being
-  # installed to) rather than requiring the caller to know its name, which
-  # varies (eDP-1, HDMI-1, Virtual-1 in a VM, ...). Backs the resolution
-  # buttons in the eznix terminal panel's Ezmenu.
-  ezresolution = pkgs.writeShellApplication {
-    name = "ezresolution";
-    runtimeInputs = with pkgs; [
-      xrandr
-      gawk
-    ];
-    text = builtins.readFile ./ezresolution.sh;
-  };
+  # Resolution picker (the Ezmenu's "Resolution" button): the modes the
+  # connected display reports, set via xrandr on the first connected output
+  # (eDP-1, HDMI-1, Virtual-1 in a VM, ...). "ezresolution WIDTHxHEIGHT"
+  # sets one directly, without a window.
+  ezresolution = gtkApp "ezresolution" [ pkgs.xrandr ] { };
 
   # Generates hardware-configuration.nix for whatever's mounted at /mnt, into
   # /etc/nixos (where eznix edits the config being installed) - pass
@@ -78,6 +100,16 @@
       jq
     ];
     text = builtins.readFile ./ezvalidate.sh;
+  };
+
+  # Wi-Fi picker (the Ezmenu's "Wi-Fi" button): networks iwd sees, a password
+  # box when one is needed, and connect.
+  ezwifi = gtkApp "ezwifi" [ pkgs.iwd ] { };
+
+  # Keyboard layout picker (the Ezmenu's "Keyboard layout" button): every
+  # layout in xkeyboard-config's list, searchable, and its variants.
+  ezkeyboard = gtkApp "ezkeyboard" [ pkgs.setxkbmap ] {
+    XKB_RULES = "${pkgs.xkeyboard-config}/share/X11/xkb/rules/base.lst";
   };
 
   # The only job of this script: install whatever NixOS system is described

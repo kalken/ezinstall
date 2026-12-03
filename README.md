@@ -40,14 +40,14 @@ The ISO's own tools are in the **Ezmenu** button of the eznix terminal panel's i
 
 | Ezmenu ▸ | What it does |
 |---|---|
-| **Keyboard layout** ▸ US / UK / German / Swedish / French | Switches the live session's keyboard layout (`setxkbmap`) |
+| **Keyboard layout** | `ezkeyboard`: pick any layout (type to search), then a variant, for the live session (`setxkbmap`) |
 | **List disks** | `lsblk` — see what's attached before partitioning |
-| **Wi-Fi** | `iwgtk`: pick a network from the list and type its password (iwd) |
+| **Wi-Fi** | `ezwifi`: pick a network from the list and type its password (iwd) |
 | **Launch terminal** | Opens an `xterm` on the ISO's own screen |
 | **Launch Firefox** | Opens another Firefox window |
 | **Partition** ▸ GParted | Graphical partitioner, for anything the guided tool doesn't cover |
 | **Partition** ▸ Partition disks (guided) | Runs `ezpartition` (below) |
-| **Resolution** ▸ 1024x768 … 3840x2160 | Sets the screen resolution of the live session (`ezresolution`) |
+| **Resolution** | `ezresolution`: pick one of the modes the screen reports, for the live session |
 | **Hardware config** ▸ With disks | Runs `ezhwconfig` — full `hardware-configuration.nix`, including disk layout. Needs `/mnt` already mounted, i.e. run this after partitioning |
 | **Hardware config** ▸ Without disks | Runs `ezhwconfig --no-filesystems` — for when `disko` or a hand-written config already owns disk layout. Doesn't need `/mnt` mounted — safe to run before partitioning |
 | **Install NixOS** | Runs `ezinstall` (below) |
