@@ -132,8 +132,8 @@ was built and replaced the same day: the user wanted the standard way.
   `inputs.eznix.lib.jsonDir ./eznix`; eznix installs no loader file in that
   folder. Evaluate it after a change:
   `nix eval path:DIR#nixosConfigurations.default.config.system.build.toplevel.drvPath`.
-- **Both the ISO and what it installs build on the stable release**, `26.05`
-  at the time: `nixpkgs.url` in `flake.nix` and in the `flake.nix` inside
+- **Both the ISO and what it installs build on the stable release**, `26.11`
+  at the time (ezinstall raised from 26.05 on 2026-12-03): `nixpkgs.url` in `flake.nix` and in the `flake.nix` inside
   ezsetup's `nixos/ezvm-system.zip`, and `stateVersion` in `iso.nix` and in the zip's
   `eznix/system/nix.json`. Until 2026-10-13 all four said `nixos-unstable`
   and `26.11`, while eznix's own templates were on the stable release; the
