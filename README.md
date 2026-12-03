@@ -42,6 +42,7 @@ The ISO's own tools are in the **Ezmenu** button of the eznix terminal panel's i
 |---|---|
 | **Keyboard layout** ▸ US / UK / German / Swedish / French | Switches the live session's keyboard layout (`setxkbmap`) |
 | **List disks** | `lsblk` — see what's attached before partitioning |
+| **Wi-Fi** | `iwgtk`: pick a network from the list and type its password (iwd) |
 | **Launch terminal** | Opens an `xterm` on the ISO's own screen |
 | **Launch Firefox** | Opens another Firefox window |
 | **Partition** ▸ GParted | Graphical partitioner, for anything the guided tool doesn't cover |

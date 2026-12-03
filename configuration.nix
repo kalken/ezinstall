@@ -99,13 +99,13 @@ in
   # autostart entries.
   services.spice-vdagentd.enable = true;
 
-  # NetworkManager for Wi-Fi (nmtui, the "Wi-Fi" button) instead of the
-  # installer profile's bare wpa_supplicant; NixOS refuses both at once.
-  # The group lets "nixos" (eznix's terminal panel, outside any login
-  # session) change connections without polkit asking.
-  networking.networkmanager.enable = true;
+  # Wi-Fi with iwd and iwgtk (the "Wi-Fi" button), a window listing the
+  # networks found, instead of the installer profile's bare wpa_supplicant;
+  # NixOS refuses both at once. There's no panel or tray for nm-applet, and
+  # Firefox covers the screen. iwd's D-Bus policy lets the wheel group in, so
+  # "nixos" needs no extra group; dhcpcd still hands out the addresses.
+  networking.wireless.iwd.enable = true;
   networking.wireless.enable = lib.mkForce false;
-  users.users.nixos.extraGroups = [ "networkmanager" ];
 
   # Launch a browser straight at the eznix UI on login.
   services.xserver.displayManager.sessionCommands = ''
@@ -143,6 +143,7 @@ in
     pkgs.gparted
     pkgs.xterm
     pkgs.micro
+    pkgs.iwgtk
     ezinstall
     ezvalidate
     ezpartition
@@ -250,7 +251,7 @@ in
         label = "Wi-Fi";
         mode = "install";
         static = true;
-        command = "nmtui";
+        command = "iwgtk >/dev/null 2>&1 & disown";
         menu = "Ezmenu";
       }
       {
