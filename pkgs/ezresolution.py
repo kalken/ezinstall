@@ -93,9 +93,13 @@ def main():
     buttons = Gtk.Box(spacing=8)
     close = Gtk.Button(label="Close")
     close.connect("clicked", lambda _: win.destroy())
-    ok = Gtk.Button(label="Apply")
-    ok.connect("clicked", apply)
+    apply_btn = Gtk.Button(label="Apply")
+    apply_btn.connect("clicked", apply)
+    ok = Gtk.Button(label="OK")
+    ok.connect("clicked", lambda _: (apply(), win.destroy()))
+    # Close, Apply, OK from left to right; pack_end fills from the right.
     buttons.pack_end(ok, False, False, 0)
+    buttons.pack_end(apply_btn, False, False, 0)
     buttons.pack_end(close, False, False, 0)
     box.pack_start(buttons, False, False, 0)
 

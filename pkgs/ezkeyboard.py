@@ -90,6 +90,10 @@ class KeyboardWindow(Gtk.Window):
         close.connect("clicked", lambda _: self.destroy())
         apply = Gtk.Button(label="Apply")
         apply.connect("clicked", lambda _: self.apply())
+        ok = Gtk.Button(label="OK")
+        ok.connect("clicked", lambda _: (self.apply(), self.destroy()))
+        # Close, Apply, OK from left to right; pack_end fills from the right.
+        buttons.pack_end(ok, False, False, 0)
         buttons.pack_end(apply, False, False, 0)
         buttons.pack_end(close, False, False, 0)
         box.pack_start(buttons, False, False, 0)
