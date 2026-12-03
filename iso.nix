@@ -29,6 +29,11 @@
   documentation.nixos.enable = lib.mkForce false;
   boot.supportedFilesystems.zfs = lib.mkForce false;
 
+  # Also for the 2 GiB limit (NixOS 26.11 pushed the ISO about 6 MiB over):
+  # the default font bundle, mostly CJK fonts, about 64 MiB. Pages in those
+  # scripts show missing glyphs in the ISO's browser.
+  fonts.enableDefaultPackages = lib.mkForce false;
+
   # Don't clone the live ISO's own config into /etc/nixos on boot — leave it
   # empty so whatever gets loaded through eznix (a system from its System
   # menu, a real flake, a classic configuration.nix, a git checkout, ...) has

@@ -143,11 +143,12 @@ was built and replaced the same day: the user wanted the standard way.
   installed system's derivation, both 26.05); no ISO was built or booted.
 - **The ISO must stay under 2 GiB** (2048 MiB), GitHub's limit for a release
   file; the user asked for that on 2026-10-13. `iso.nix` gets there with zstd
-  level 19 and by switching off speechd, pipewire, documentation and ZFS.
+  level 19 and by switching off speechd, pipewire, documentation, ZFS and
+  (since 2026-12-03, when 26.11 put the ISO 6 MiB over) the default fonts
+  (`fonts.enableDefaultPackages`, about 64 MiB, mostly CJK).
   `linux-firmware` (805 MiB, already compressed) stays, since the installer
   has to work on real hardware. The ISO is about 54 MiB larger than its
-  squashfs. Measured but not applied: `fonts.enableDefaultPackages = false`
-  saves another 64 MiB (CJK fonts), xz another 60; turning off
+  squashfs. Measured but not applied: xz saves another 60 MiB; turning off
   `system.tools.nixos-rebuild` saves nothing (python stays). Check the size
   of `result/iso/*.iso` after anything that adds packages.
 - `system.stateVersion` in `iso.nix` is the live ISO's own state version, not
